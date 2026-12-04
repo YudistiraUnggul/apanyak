@@ -470,10 +470,10 @@ figcaption{font:1.3rem Caveat,cursive;text-align:center;padding:8px 4px 12px}fig
 const CONFIG = {
   nama: "Kenzyy",                    // nama dia
   pengirim: "Si Unggs",               // namamu (tanda tangan surat)
-  tanggalLahir: "2012-12-04",        // YYYY-MM-DD FIX BUG
+  tanggalLahir: "2012-12-08",        // YYYY-MM-DD FIX BUG
   tanggalJadian: "2025-08-15",       // YYYY-MM-DD
   judul: "Selamat Ulang Tahun",
-  teksPembuka: `Ehh ada yang ultahh nihh. \n\n kalau gitu aku ada hadiahh nihh buat kamu (VOLUME JANGAN GEDE GEDE!)`,
+  teksPembuka: `YOWWW TUNGGUIN SAMPEE WAKTUNYAA YAH!\n\n (VOLUME JANGAN GEDE GEDE!)`,
   tombolBuka: "Buka Hadiah 💌",
   kalimatKetik: [
     "Harii ini pastii harii yang spesiaal buat kamu yaa",
@@ -611,46 +611,98 @@ P=P.filter(p=>{
 }).concat(N.splice(0));cx.globalAlpha=1;
 requestAnimationFrame(loop)})();
 
+// // ===== musik =====
+// const bgm=$('#bgm'),mute=$('#mute'),mbtn=$('#mbtn');
+// if(C.musik){bgm.src=C.musik;bgm.addEventListener('loadeddata',()=>B.classList.add('has-music'))}
+// mute.onclick=()=>bgm.paused?bgm.play():bgm.pause();
+// mbtn.onclick=()=>{if(bgm.paused){bgm.play();mbtn.textContent=TEKS.musikOn}else{bgm.pause();mbtn.textContent=TEKS.musik}};
+
+// // ===== intro: 3 2 1 happy birthday -> halaman utama =====
+// let started=false,skipped=false,fw;
+// async function nap(ms){await sleep(ms);return skipped}
+// async function intro(){
+//   if(started)return;started=true;
+//   if(C.musiks&&bgm.paused)bgm.play().catch(()=>{});
+//   B.classList.add('scene');$('#wait').classList.add('gone');
+//   let k=0;
+//   $('#s-ttl').innerHTML=C.judul.toUpperCase().split(' ').map(w=>`<b class="w">${[...w].map(c=>`<span style="--i:${k++}">${esc(c)}</span>`).join('')}</b>`).join(' ');
+//   $('#s-name').textContent=C.nama;$('#s-age').textContent='yang ke-'+umur+' 🎂';
+//   $('#scene').classList.add('on');
+//   const sc=$('#s-count');
+//   for(const n of [10,9,8,7,6,5,4,3,2,1]){sc.textContent=n;sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop');if(await nap(1000))return}
+//   sc.textContent='';$('#s-main').classList.add('on');burst(180);
+//   fw=setInterval(()=>{rocket();Math.random()<.5&&rocket()},700);
+//   if(await nap(8000))return;
+//   $('#scene').classList.add('fade');await sleep(1000);finish();
+// }
+// function finish(){
+//   clearInterval(fw);$('#scene').classList.remove('on','fade');
+//   B.classList.remove('scene');B.classList.add('main');scrollTo(0,0);
+//   burst(120);type();
+// }
+// $('#skip').onclick=()=>{skipped=true;finish()};
+// $('#go').onclick=intro;
+
+// // ===== hitung mundur (otomatis mulai intro saat 00) =====
+// (function tick(){
+//   if(ready||started)return;
+//   const d=T-Date.now();
+//   if(d<=0){intro();return}
+//   const v={d:d/864e5|0,h:d/36e5%24|0,m:d/6e4%60|0,s:d/1e3%60|0};
+//   for(const k in v)$('#c-'+k).textContent=String(v[k]).padStart(2,'0');
+//   setTimeout(tick,250)})();
+
 // ===== musik =====
-const bgm=$('#bgm'),mute=$('#mute'),mbtn=$('#mbtn');
-if(C.musik){bgm.src=C.musik;bgm.addEventListener('loadeddata',()=>B.classList.add('has-music'))}
-mute.onclick=()=>bgm.paused?bgm.play():bgm.pause();
-mbtn.onclick=()=>{if(bgm.paused){bgm.play();mbtn.textContent=TEKS.musikOn}else{bgm.pause();mbtn.textContent=TEKS.musik}};
+// lagu layar tunggu (sebelum 10 detik terakhir) -> musik/musiks.mp3
+  const MUSIK_TUNGGU="musik/musik2.mp3";
+  const bgm=$('#bgm'),mute=$('#mute'),mbtn=$('#mbtn');
+  const bgw=new Audio(MUSIK_TUNGGU);bgw.loop=true;
+  if(C.musik){bgm.src=C.musik;bgm.addEventListener('loadeddata',()=>B.classList.add('has-music'))}
+  bgw.addEventListener('loadeddata',()=>B.classList.add('has-music'));
+  mute.onclick=()=>bgm.paused?bgm.play():bgm.pause();
+  let unlocked=false;
+  mbtn.onclick=()=>{
+    // "buka kunci" lagu utama saat ada klik, supaya bisa nyala otomatis di detik ke-10 (penting di HP)
+    if(!unlocked&&C.musik){unlocked=true;bgm.muted=true;bgm.play().then(()=>{bgm.pause();bgm.currentTime=0;bgm.muted=false}).catch(()=>{bgm.muted=false})}
+    if(bgw.paused){bgw.play().catch(()=>{});mbtn.textContent=TEKS.musikOn}else{bgw.pause();mbtn.textContent=TEKS.musik}
+  };
 
-// ===== intro: 3 2 1 happy birthday -> halaman utama =====
-let started=false,skipped=false,fw;
-async function nap(ms){await sleep(ms);return skipped}
-async function intro(){
-  if(started)return;started=true;
-  if(C.musiks&&bgm.paused)bgm.play().catch(()=>{});
-  B.classList.add('scene');$('#wait').classList.add('gone');
-  let k=0;
-  $('#s-ttl').innerHTML=C.judul.toUpperCase().split(' ').map(w=>`<b class="w">${[...w].map(c=>`<span style="--i:${k++}">${esc(c)}</span>`).join('')}</b>`).join(' ');
-  $('#s-name').textContent=C.nama;$('#s-age').textContent='yang ke-'+umur+' 🎂';
-  $('#scene').classList.add('on');
-  const sc=$('#s-count');
-  for(const n of [7,6,5,4,3,2,1]){sc.textContent=n;sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop');if(await nap(1000))return}
-  sc.textContent='';$('#s-main').classList.add('on');burst(180);
-  fw=setInterval(()=>{rocket();Math.random()<.5&&rocket()},700);
-  if(await nap(8000))return;
-  $('#scene').classList.add('fade');await sleep(1000);finish();
-}
-function finish(){
-  clearInterval(fw);$('#scene').classList.remove('on','fade');
-  B.classList.remove('scene');B.classList.add('main');scrollTo(0,0);
-  burst(120);type();
-}
-$('#skip').onclick=()=>{skipped=true;finish()};
-$('#go').onclick=intro;
+  // ===== intro: 10..1 -> happy birthday -> halaman utama =====
+  let started=false,skipped=false,fw;
+  async function nap(ms){await sleep(ms);return skipped}
+  async function intro(rest=10000){            // rest = sisa waktu (ms) saat intro dimulai
+    if(started)return;started=true;
+    bgw.pause();bgw.currentTime=0;             // lagu tunggu mati
+    if(C.musik){bgm.muted=false;bgm.currentTime=0;bgm.play().catch(()=>{})}   // lagu utama nyala
+    B.classList.add('scene');$('#wait').classList.add('gone');
+    let k=0;
+    $('#s-ttl').innerHTML=C.judul.toUpperCase().split(' ').map(w=>`<b class="w">${[...w].map(c=>`<span style="--i:${k++}">${esc(c)}</span>`).join('')}</b>`).join(' ');
+    $('#s-name').textContent=C.nama;$('#s-age').textContent='yang ke-'+umur+' 🎂';
+    $('#scene').classList.add('on');
+    const sc=$('#s-count'),n0=Math.min(10,Math.ceil(rest/1000));
+    let w=Math.max(rest-(n0-1)*1000,0);        // angka pertama menyesuaikan sisa waktu, jadi tepat 0 di jamnya
+    for(let n=n0;n>=1;n--){sc.textContent=n;sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop');if(await nap(w))return;w=1000}
+    sc.textContent='';$('#s-main').classList.add('on');burst(180);
+    fw=setInterval(()=>{rocket();Math.random()<.5&&rocket()},700);
+    if(await nap(8000))return;
+    $('#scene').classList.add('fade');await sleep(1000);finish();
+  }
+  function finish(){
+    clearInterval(fw);$('#scene').classList.remove('on','fade');
+    B.classList.remove('scene');B.classList.add('main');scrollTo(0,0);
+    burst(120);type();
+  }
+  $('#skip').onclick=()=>{skipped=true;finish()};
+  $('#go').onclick=()=>intro();
 
-// ===== hitung mundur (otomatis mulai intro saat 00) =====
-(function tick(){
-  if(ready||started)return;
-  const d=T-Date.now();
-  if(d<=0){intro();return}
-  const v={d:d/864e5|0,h:d/36e5%24|0,m:d/6e4%60|0,s:d/1e3%60|0};
-  for(const k in v)$('#c-'+k).textContent=String(v[k]).padStart(2,'0');
-  setTimeout(tick,250)})();
+  // ===== hitung mundur (sisa 10 detik -> langsung pindah ke hitungan 10..1) =====
+  (function tick(){
+    if(ready||started)return;
+    const d=T-Date.now();
+    if(d<=10000){intro(Math.max(d,0));return}
+    const v={d:d/864e5|0,h:d/36e5%24|0,m:d/6e4%60|0,s:d/1e3%60|0};
+    for(const k in v)$('#c-'+k).textContent=String(v[k]).padStart(2,'0');
+    setTimeout(tick,250)})();
 
 // ===== efek ketik =====
 async function type(){const el=$('#typed'),L=C.kalimatKetik;if(!L.length)return;
