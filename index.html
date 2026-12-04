@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -8,58 +8,140 @@
 <style>
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at 20% 0,color-mix(in srgb,var(--a) 28%,transparent),transparent 55%),radial-gradient(ellipse at 90% 40%,color-mix(in srgb,var(--b) 18%,transparent),transparent 50%),var(--bg);color:#fff4f0;font:400 1.05rem/1.7 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body{background:var(--bg);color:#fff4f0;font:400 1.05rem/1.7 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body.scene{overflow:hidden}
+/* latar aurora + bintang */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);animation:dr 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:55vmax;height:55vmax;background:var(--a);left:-15vmax;top:-15vmax;opacity:.4}
+.bg i:nth-child(2){width:45vmax;height:45vmax;background:var(--b);right:-12vmax;top:30vh;opacity:.25;animation-delay:-8s}
+.bg i:nth-child(3){width:40vmax;height:40vmax;background:#7c5cff;left:20vw;bottom:-20vmax;opacity:.3;animation-delay:-14s}
+@keyframes dr{to{transform:translate(8vmax,6vmax) scale(1.2)}}
+.bg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fffa,transparent),radial-gradient(1px 1px at 90px 120px,#fff8,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fff9,transparent);background-size:200px 160px;animation:tw 5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:.9}}
+#pg{position:fixed;top:0;left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--b),var(--a));box-shadow:0 0 12px var(--a)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+body.scene #fx{z-index:60}
 main{position:relative;z-index:2;max-width:980px;margin:auto;padding:0 20px 80px}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.15}
-#cover{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;gap:28px;align-items:center;justify-content:center;text-align:center;padding:30px;font:italic 1.4rem Fraunces,Georgia,serif;transition:opacity .9s,visibility .9s}
+#cover{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#2a0f35,var(--bg));display:flex;flex-direction:column;gap:28px;align-items:center;justify-content:center;text-align:center;padding:30px;font:italic 1.4rem Fraunces,Georgia,serif;transition:opacity .9s,visibility .9s}
+#cover p{white-space:pre-line;max-width:520px}
 #cover.off{opacity:0;visibility:hidden}
-button{font:600 1rem Nunito,sans-serif;cursor:pointer;border:0;border-radius:99px;padding:15px 34px;color:#2b0f1a;background:linear-gradient(135deg,var(--b),var(--a));box-shadow:0 10px 30px color-mix(in srgb,var(--a) 45%,transparent);transition:transform .2s}
-button:hover{transform:scale(1.05)}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#mute{position:fixed;right:16px;top:16px;z-index:10;padding:0;width:46px;height:46px;font-size:1.3rem;display:none}
+button{font:600 1rem Nunito,sans-serif;cursor:pointer;border:0;border-radius:99px;padding:15px 34px;color:#2b0f1a;background:linear-gradient(135deg,var(--b),var(--a));box-shadow:0 10px 30px color-mix(in srgb,var(--a) 45%,transparent),inset 0 1px 0 #fff6;transition:transform .2s,box-shadow .2s}
+button:hover{transform:scale(1.06);box-shadow:0 14px 40px color-mix(in srgb,var(--a) 65%,transparent)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#open{animation:pu 2s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.07)}}
+#mute{position:fixed;right:16px;top:16px;z-index:31;padding:0;width:46px;height:46px;font-size:1.3rem;display:none}
+/* hero */
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:50px}
-.photo{width:min(240px,62vw);aspect-ratio:1;border-radius:50% 50% 50% 8%;padding:6px;background:linear-gradient(135deg,var(--b),var(--a));animation:fl 6s ease-in-out infinite;overflow:hidden}
-.photo img,.ph{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:grid;place-items:center;font-size:4rem;background:#3a1730}
+.photo{position:relative;width:min(240px,62vw);aspect-ratio:1;border-radius:50% 50% 50% 8%;animation:fl 6s ease-in-out infinite}
+.photo:before{content:"";position:absolute;inset:-10px;border-radius:inherit;background:conic-gradient(var(--a),var(--b),#7c5cff,var(--a));filter:blur(16px);opacity:.85;animation:sp 8s linear infinite}
+.photo img,.ph{position:relative;width:100%;height:100%;object-fit:cover;border-radius:inherit;border:4px solid #ffffff55;display:grid;place-items:center;text-align:center;padding:12px;font-size:1rem;background:#3a1730}
+@keyframes sp{to{transform:rotate(360deg)}}
 @keyframes fl{50%{transform:translateY(-12px) rotate(-2deg)}}
-.typed{font:500 1.7rem Caveat,cursive;color:var(--b);min-height:2.4rem;margin:26px 0 8px}
+.typed{font:500 1.7rem Caveat,cursive;color:var(--b);min-height:2.4rem;margin:30px 0 8px;text-shadow:0 0 18px color-mix(in srgb,var(--b) 60%,transparent)}
 .typed:after{content:"|";animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-h1{font-size:clamp(2.4rem,8vw,5rem)}
-.nm{font-style:italic;font-weight:400;color:var(--a)}
-.age{font:italic 1.3rem Fraunces,serif;margin-top:10px}.age b{font-size:2rem;color:var(--b)}
-.count{display:flex;gap:14px;margin:30px 0 14px}
-.count div{min-width:70px;padding:12px 8px;border:1px solid #ffffff30;border-radius:16px;background:#ffffff0d;backdrop-filter:blur(6px)}
-.count b{display:block;font:500 1.8rem Fraunces,serif}.count small{opacity:.7}
-.together b{color:var(--b)}
+h1{font-size:clamp(2.4rem,8vw,5rem);text-shadow:0 4px 40px #0006}
+.nm{font-style:italic;font-weight:400;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+@keyframes sh{to{background-position:200%}}
+.age{font:italic 1.3rem Fraunces,serif;margin-top:10px}.age b{font-size:2.2rem;color:var(--b);text-shadow:0 0 20px var(--a)}
+.count{display:flex;gap:14px;margin:30px 0 14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.count div{min-width:74px;padding:14px 8px;border:1px solid #ffffff33;border-radius:18px;background:linear-gradient(160deg,#ffffff1f,#ffffff08);backdrop-filter:blur(10px);box-shadow:0 8px 30px #0005,inset 0 1px 0 #fff3}
+.count div:last-child b{animation:pu 1s ease-in-out infinite;color:var(--b)}
+.count b{display:block;font:500 1.9rem Fraunces,serif}.count small{opacity:.7}
+.dayline{display:flex;flex-direction:column;gap:14px;align-items:center}
+.together{opacity:.9}.together b{color:var(--b)}
 section{padding:70px 0}
-h2{font-size:clamp(1.8rem,5vw,2.8rem);text-align:center;margin-bottom:38px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{padding:26px;background:#ffffff0f;border:1px solid #ffffff22;transition:transform .3s,background .3s}
-.card:hover{transform:translateY(-6px) rotate(-1deg);background:#ffffff1a}
-.card:nth-child(even){border-radius:22px 22px 22px 4px}.card:nth-child(odd){border-radius:22px 4px 22px 22px}
-.card span{font-size:2rem}.card h3{margin:8px 0 6px;font-size:1.3rem}.card p{opacity:.8;font-size:.95rem}
-.tl{list-style:none;padding:0 0 0 28px;border-left:2px dashed var(--a);max-width:620px;margin:auto}
-.tl li{position:relative;margin-bottom:34px}
-.tl li:before{content:"♥";position:absolute;left:-39px;top:0;color:var(--a);background:var(--bg);line-height:1}
-.tl small{color:var(--b)}.tl h3{font-size:1.4rem}.tl p{opacity:.8}
-.gal{columns:2 220px;gap:16px}
-.gal figure{break-inside:avoid;margin-bottom:16px;border-radius:18px;overflow:hidden;position:relative;background:#3a1730}
-.gal img,.gal .ph{width:100%;height:auto;min-height:200px;transition:transform .6s}
-.gal figure:hover img{transform:scale(1.06)}
-figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,#000a);font:1.25rem Caveat,cursive}
-.paper{max-width:600px;margin:auto;padding:38px 34px;background:#fff7ee;color:#3b2230;border-radius:6px;box-shadow:0 20px 50px #0007;transform:rotate(-1deg);font:italic 1.15rem/1.9 Fraunces,Georgia,serif;white-space:pre-line}
+h2{font-size:clamp(1.8rem,5vw,2.8rem);text-align:center;margin-bottom:40px}
+h2:after{content:"♥  ♥  ♥";display:block;color:var(--a);font-size:.8rem;margin-top:10px;letter-spacing:.4em}
+/* kartu */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;perspective:900px}
+.card{padding:26px;border:1px solid transparent;border-radius:22px;background:linear-gradient(color-mix(in srgb,var(--bg) 82%,#fff 6%),color-mix(in srgb,var(--bg) 82%,#fff 6%)) padding-box,linear-gradient(135deg,var(--a),transparent 55%,var(--b)) border-box;box-shadow:0 14px 40px #0006;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .2s}
+.card span{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:16px;font-size:1.7rem;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 35%,transparent),color-mix(in srgb,var(--b) 25%,transparent))}
+.card h3{margin:12px 0 6px;font-size:1.3rem}.card p{opacity:.8;font-size:.95rem}
+/* timeline */
+.tl{list-style:none;padding:0 0 0 34px;border-left:2px solid transparent;border-image:linear-gradient(var(--a),var(--b),transparent) 1;max-width:660px;margin:auto}
+.tl li{position:relative;margin-bottom:26px;padding:18px 22px;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff1c;backdrop-filter:blur(6px)}
+.tl li:before{content:"♥";position:absolute;left:-52px;top:18px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:#fff;background:var(--bg);border:2px solid var(--a);box-shadow:0 0 18px var(--a)}
+.tl small{display:inline-block;padding:2px 12px;border-radius:99px;background:color-mix(in srgb,var(--b) 22%,transparent);color:var(--b)}
+.tl h3{font-size:1.4rem;margin-top:6px}.tl p{opacity:.82}
+/* galeri polaroid */
+.gal{columns:2 230px;gap:22px}
+.gal figure{break-inside:avoid;margin-bottom:22px;padding:10px 10px 0;background:#fffaf4;color:#3b2230;border-radius:6px;box-shadow:0 14px 34px #0007;transform:rotate(var(--r,0deg));transition:transform .4s}
+.gal figure:nth-child(odd){--r:-2.5deg}.gal figure:nth-child(even){--r:2deg}
+.gal figure:hover{transform:rotate(0) scale(1.04);z-index:2;position:relative}
+.gal img,.gal .ph{width:100%;height:auto;min-height:190px;border:0;border-radius:3px;color:#fff;display:block}
+.gal .ph{display:grid}
+figcaption{font:1.35rem Caveat,cursive;text-align:center;padding:8px 4px 12px}figcaption:empty{display:none}
+/* surat */
+.paper{position:relative;max-width:600px;margin:auto;padding:44px 34px 34px;background-color:#fff7ee;background-image:repeating-linear-gradient(#0000 0 calc(1.9em - 1px),#ecc3cf 0 1.9em);color:#3b2230;border-radius:6px;box-shadow:0 24px 60px #0008;transform:rotate(-1deg);font:italic 1.15rem/1.9 Fraunces,Georgia,serif;white-space:pre-line}
+.paper:before{content:"♥";position:absolute;top:-20px;left:50%;translate:-50%;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#ffd6e0;font-style:normal;background:radial-gradient(circle at 30% 30%,#ff7a9c,#a8123b);box-shadow:0 6px 16px #0006}
 .sig{margin-top:20px;text-align:right;font:1.7rem Caveat,cursive;color:var(--a)}
 .end{text-align:center}.end button{font-size:1.2rem;padding:18px 40px}
-#smsg{margin-top:26px;font:italic 1.8rem Fraunces,serif;color:var(--b);min-height:3rem}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
-@media(max-width:520px){.count{gap:8px}.count div{min-width:60px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#smsg{margin-top:26px;font:italic 1.8rem Fraunces,serif;color:var(--b);min-height:3rem;max-width:640px;margin-inline:auto}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
+/* ===== SCENE SPESIAL ===== */
+#scene{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:auto;background:radial-gradient(circle at 50% 35%,#2e1038ee,#07020bf7)}
+#scene.on{display:flex;animation:fi .8s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+#s-count{position:absolute;font:700 clamp(8rem,40vw,16rem) Fraunces,serif;color:var(--b);text-shadow:0 0 60px var(--a)}
+#s-count.pop{animation:pop 1s}
+@keyframes pop{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.1);opacity:1}100%{transform:scale(1.8);opacity:0}}
+#s-main{opacity:0;visibility:hidden;display:flex;flex-direction:column;align-items:center;gap:10px}
+#s-main.on{opacity:1;visibility:visible}
+.ttl{font:700 clamp(1.8rem,7vw,3.8rem) Fraunces,serif;color:var(--b);text-shadow:0 0 30px var(--a),0 0 60px var(--a);line-height:1.2}
+.w{display:inline-block;white-space:nowrap}
+.ttl span{display:inline-block;opacity:0;transform:translateY(40px) scale(.4)}
+#s-main.on .ttl span{animation:up .7s calc(var(--i)*.07s) forwards cubic-bezier(.2,1.6,.4,1)}
+@keyframes up{to{opacity:1;transform:none}}
+#s-name{font:italic 500 clamp(2rem,9vw,4rem) Fraunces,serif;color:var(--a);text-shadow:0 0 30px var(--a)}
+#s-age{font:1.4rem Caveat,cursive}
+#s-name,#s-age,.cake,#s-wish,#blow{opacity:0}
+#s-main.on #s-name{animation:fi 1s 1.4s forwards}
+#s-main.on #s-age{animation:fi 1s 1.9s forwards}
+#s-main.on .cake{animation:fi 1s 2.4s forwards}
+#s-main.on #s-wish{animation:fi 1s 3s forwards}
+#s-main.on #blow{animation:fi 1s 3.4s forwards}
+.cake{width:min(230px,55vw);filter:drop-shadow(0 10px 30px #0008)}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fk .25s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px #ffb347)}
+@keyframes fk{to{transform:scale(1.15,.88) rotate(4deg)}}
+.cake.out .fl{display:none}
+#s-wish{font:italic 1.3rem Fraunces,serif;opacity:.9}
+#s-msg{font:italic 1.5rem Fraunces,serif;color:var(--b);max-width:620px}
+#s-end{display:none;flex-direction:column;align-items:center;gap:16px}
+#s-end.on{display:flex;animation:fi 1s}
+@media(max-width:520px){.count{gap:8px}.count div{min-width:62px}.tl{padding-left:30px}.tl li:before{left:-48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ttl span,#s-name,#s-age,.cake,#s-wish,#blow{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div id="pg"></div>
 <canvas id="fx"></canvas>
 <div id="cover"><p id="pembuka"></p><button id="open"></button></div>
 <audio id="bgm" loop></audio><button id="mute" aria-label="Putar/jeda musik">♪</button>
 <main id="app"></main>
+
+<div id="scene">
+  <div id="s-count"></div>
+  <div id="s-main">
+    <div class="ttl" id="s-ttl"></div>
+    <div id="s-name"></div>
+    <div id="s-age"></div>
+    <svg class="cake" viewBox="0 0 200 190" aria-hidden="true">
+      <ellipse cx="100" cy="178" rx="92" ry="10" fill="#0005"/>
+      <rect x="22" y="112" width="156" height="60" rx="14" fill="#ff7aa8"/>
+      <rect x="42" y="72" width="116" height="46" rx="12" fill="#ffc2d6"/>
+      <path d="M22 124q13 20 26 0t26 0 26 0 26 0 26 0 26 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M42 84q10 16 19 0t19 0 19 0 19 0 20 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <g fill="#ffe27a"><rect x="66" y="46" width="8" height="28" rx="2"/><rect x="96" y="46" width="8" height="28" rx="2"/><rect x="126" y="46" width="8" height="28" rx="2"/></g>
+      <g fill="#ffb347"><ellipse class="fl" cx="70" cy="36" rx="6" ry="11"/><ellipse class="fl" cx="100" cy="36" rx="6" ry="11" style="animation-delay:-.1s"/><ellipse class="fl" cx="130" cy="36" rx="6" ry="11" style="animation-delay:-.2s"/></g>
+    </svg>
+    <p id="s-wish">Pejamkan mata, buat permohonan… 🌠</p>
+    <button id="blow">Tiup lilin 🕯️</button>
+    <div id="s-end"><p id="s-msg"></p><button id="s-close">Lanjut ke hadiah ➜</button></div>
+  </div>
+</div>
 
 <script>
 // ============================================================
@@ -68,13 +150,14 @@ figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;back
 const CONFIG = {
   nama: "Kenzyy",                    // nama dia
   pengirim: "Si Unggs",               // namamu (tanda tangan surat)
-  tanggalLahir: "2012-12-08",        // YYYY-MM-DD
+  tanggalLahir: "2012-12-05",        // YYYY-MM-DD FIX BUG
   tanggalJadian: "2025-08-15",       // YYYY-MM-DD
   judul: "Selamat Ulang Tahun",
-  teksPembuka: `Ehh ada yang ultahh nihh. kalau gitu aku ada hadiahh nihh buat kamu`,
+  teksPembuka: `Ehh ada yang ultahh nihh. \n\n kalau gitu aku ada hadiahh nihh buat kamu (VOLUME JANGAN GEDE GEDE!)`,
   tombolBuka: "Buka Hadiah 💌",
   kalimatKetik: [
-    "Hari ini milik kamu sepenuhnya.",
+    "Harii ini pastii harii yang spesiaal buat kamu yaa",
+    "Engga Cuman buat kamuu koo, buat aku jugaa ini harii yang spesiaal!!",
     "Makasih yaa udah adaa di hidup aku selama ini.",
     "Makasihh udah memilih aku hehe.",
     "Semoga kamuu sukaa yaa!!"
@@ -82,7 +165,7 @@ const CONFIG = {
   warnaUtama: "#ff4d8d",
   warnaKedua: "#ffb86b",
   warnaLatar: "#1a0b1e",
-  fotoUtama: "foto/3.jpeg",       // taruh file di folder foto
+  fotoUtama: "foto/utama.jpg",       // taruh file di folder foto
   musik: "musik/musik.mp3",           // taruh file di folder musik (boleh dikosongkan)
 
   // judulAlasan: "Alasan aku sayang kamu",
@@ -93,7 +176,7 @@ const CONFIG = {
   //   ["🌙", "Kamu apa adanya", "Di dekatmu aku boleh jadi diriku sendiri."]
   // ],
 
-  judulGiftCard: "Gift Card",
+  judulGiftCard: "Gift Card Dari Unggs",
   giftcard: "Ulang Tahun kee 14\n\nSELAMAATT ULANGG TAHUNN YAAHHH ZYY!!\n\n Panjangg umurr yaa zyy, sehat selaluu jangan sakit sakitt, semogaa semua yang kamu harapkan bisa terpacaii yaah. \n\n Aku masihh ada pesann lagii nih di bawahh skrol ke bawah yachh, semogaa kamu sukaa yaah. \n\n Maaaf yaa kalau ada salah kata gituu kalau ada salah kata bisaa kali hubungi nomor akuh heheh",
   
   judulAlasan: "Hal kecil tentang kamu yang aku suka",
@@ -112,7 +195,7 @@ const CONFIG = {
   timeline: [                        // [tanggal, judul, isi]
     ["MPLS 2025/2026", "Awal dari semuanya", "Hari ituu aku belum sama sekalii kenal sama kamu, belum tau kamu siapa, begitupun dengan kamu, tapi ini first time kitaa ketemu di sekolah"],
     ["23 September 2025", "First Chat Dari Kamu", "Hari pertama kamu chaat akuu di nomor kamu yang lama `haii kaa, aku kenzy save yaa` masi inget engga ? wkwkwkw."],
-    ["Instagram", "First Chat Dari Kamu", "Pertama kali aku chat kamu langsung.. sebenernya berawal dari aku liat chat kamu di tiktok, terus aku engga sengaja liat vt kamu di fyp aku dan saat itu jugaa aku merasa aku jatuh hati sama kamu"],
+    ["Instagram", "First Chat Dari Kamu", "Pertama kali aku chat kamu langsung.. sebenernya berawal dari aku liat chat kamu di tiktok, terus aku engga sengaja liat vt kamu di fyp aku dan saat itu jugaa aku merasa kaya wahh ini nih orangnyaa wkwkwkkw"],
     ["08 December 2025","Ulang Tahun Pertama Setelah Kita Kenal","Hari itu aku ngucapin kamu selamat ulang tahun, dengan sedikit long text."],
     ["Gartex","Hari Kita Paduan Suara","waktu itu kita padus bareng lohh di gramed inget engga?"],
     ["Closingan House","Di Sekolah","hari itu kitaa foto bareng lohh di sekolah, di fotoin sama si ketos ketos itu, ih fotonya engga berkualiatas banget tauu, tapi gapapa wkwkwk"],
@@ -129,18 +212,20 @@ const CONFIG = {
     ["foto/1.jpeg", "First Time Foto Box"],
     ["foto/4.jpeg", "Foto gaya Pendukung Timnas 😂"],
     ["foto/5.jpeg", "Pake Dasi lohh yaa wkwkwkkw"],
-    ["foto/6.jpeg", "Ambil Ijasah (katanya)"]
+    ["foto/6.jpeg", "Ambil Ijasah (katanya)"],
+    ["fotooo", ""]
   ],
 
-  judulSurat: "Sepucuk surat untukmu",
+  judulSurat: "Suraatt buaat yang lagii ultahh",
   surat: "kenzyy,\n\nSelamat ulang tahun yaa. Semoga tahun ini membawa lebih banyak tawa, lebih sedikit lelah, dan semua doa baik kammu dijawab satu per satu.\n\nTerima kasih udah sabar ngadepin aku, udahh mau derngerin aku selama ini, dan udahh jadi rumah buatku.\n\n Semoga kedepannya kita bisa terus berkembang bersama yaa. akuu bakal tetep inget kamu hari ini dan seterusnya.",
 
   tombolKejutan: "Satu hal lagi… 🎁",
-  pesanKejutan: "Kamuu engga harus jadi yang terbaik buat dapetin tempat yang spesial ko! \n\n kamuu udah jadi orang spesial di hidup akuu. Makasih yaa! \n\n  Selamatt Ulang Tahun Yang Ke-14 zyy"
+  pesanKejutan: "Kamuu itu adalah orang spesial tauu, seneng bisaa kenall samaa kamuu zyy, semogaa kita kedepanya bisa jauh lebih baik lagii yaa,               Maatt ulangg taunn zyyy!!",
+  pesansalam: "YEAYYY!!! SELAMAAT ULANGG TAHUNN ZYYY"
 };
 // ============================ selesai ============================
 
-const C=CONFIG,$=s=>document.querySelector(s);
+const C=CONFIG,$=s=>document.querySelector(s),B=document.body;
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const r=document.documentElement.style;r.setProperty('--a',C.warnaUtama);r.setProperty('--b',C.warnaKedua);r.setProperty('--bg',C.warnaLatar);
 document.title="Untuk "+C.nama+" 💖";
@@ -170,48 +255,415 @@ $('#app').innerHTML=`
 <section class="rv"><h2>${esc(C.judulSurat)}</h2><div class="paper">${esc(C.surat)}<p class="sig">— ${esc(C.pengirim)}</p></div></section>
 <section class="rv end"><button id="surprise">${esc(C.tombolKejutan)}</button><p id="smsg"></p></section>`;
 
-// foto gagal -> placeholder hati
-addEventListener('error',e=>{if(e.target.tagName==='IMG'){const d=document.createElement('div');d.className='ph';d.textContent='💖';e.target.replaceWith(d)}},true);
+// foto gagal -> placeholder
+addEventListener('error',e=>{if(e.target.tagName==='IMG'){const d=document.createElement('div');d.className='ph';d.textContent='Ayo bikin Kenangan lebih banyak lagii heheheh';e.target.replaceWith(d)}},true);
 
-// canvas: hati melayang + confetti
-const cv=$('#fx'),cx=cv.getContext('2d');let W,H,P=[];
+// ===== canvas: hati melayang, confetti, kembang api =====
+const cv=$('#fx'),cx=cv.getContext('2d');let W,H,P=[],N=[];
 const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener('resize',rs);
 const em=['💖','💗','💕','✨','🌸'];
 const heart=()=>P.push({t:'h',x:Math.random()*W,y:H+20,s:12+Math.random()*18,v:.4+Math.random()*.9,d:Math.random()*6,e:em[Math.random()*em.length|0],a:.25+Math.random()*.4});
 const burst=(n=150)=>{for(let i=0;i<n;i++)P.push({t:'c',x:W/2,y:H*.55,vx:(Math.random()-.5)*18,vy:-Math.random()*15-3,r:4+Math.random()*5,c:`hsl(${Math.random()*360},90%,65%)`,l:130+Math.random()*60,o:Math.random()*6})};
+const rocket=()=>P.push({t:'r',x:W*(.12+Math.random()*.76),y:H,ty:H*(.12+Math.random()*.38),vy:-(10+Math.random()*4),h:Math.random()*360});
+const spark=(x,y,h)=>{const n=70;for(let i=0;i<n;i++){const a=Math.PI*2*i/n,s=2+Math.random()*5;N.push({t:'s',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:70+Math.random()*30,m:100,h:h+Math.random()*40})}};
 (function loop(){cx.clearRect(0,0,W,H);if(Math.random()<.05)heart();
-P=P.filter(p=>{if(p.t=='h'){p.y-=p.v;p.x+=Math.sin(p.y/40+p.d)*.6;cx.globalAlpha=p.a;cx.font=p.s+'px serif';cx.fillText(p.e,p.x,p.y);return p.y>-30}
-p.x+=p.vx;p.vy+=.28;p.y+=p.vy;p.l--;p.o+=.2;cx.globalAlpha=Math.min(p.l/50,1);cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.o);cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore();return p.l>0});
+P=P.filter(p=>{
+  if(p.t=='h'){p.y-=p.v;p.x+=Math.sin(p.y/40+p.d)*.6;cx.globalAlpha=p.a;cx.font=p.s+'px serif';cx.fillText(p.e,p.x,p.y);return p.y>-30}
+  if(p.t=='r'){p.y+=p.vy;p.vy*=.985;cx.globalAlpha=1;cx.fillStyle='#fff';cx.fillRect(p.x,p.y,3,10);if(p.y<=p.ty){spark(p.x,p.y,p.h);return false}return true}
+  if(p.t=='s'){p.vx*=.98;p.vy=p.vy*.98+.06;p.x+=p.vx;p.y+=p.vy;p.l--;cx.globalCompositeOperation='lighter';cx.globalAlpha=Math.max(p.l/p.m,0);cx.fillStyle=`hsl(${p.h},100%,60%)`;cx.beginPath();cx.arc(p.x,p.y,2.2,0,7);cx.fill();cx.globalCompositeOperation='source-over';return p.l>0}
+  p.x+=p.vx;p.vy+=.28;p.y+=p.vy;p.l--;p.o+=.2;cx.globalAlpha=Math.min(p.l/50,1);cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.o);cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore();return p.l>0
+}).concat(N.splice(0));cx.globalAlpha=1;
 requestAnimationFrame(loop)})();
 
-// hitung mundur
-(function tick(){
-  if(today){$('#count').innerHTML='<h3 style="font-size:1.6rem">🎂 Hari ini hari spesialmu! 🎂</h3>';return}
-  const d=Math.max(nx-Date.now(),0),v={d:d/864e5|0,h:d/36e5%24|0,m:d/6e4%60|0,s:d/1e3%60|0};
-  for(const k in v)$('#c-'+k).textContent=String(v[k]).padStart(2,'0');
-  setTimeout(tick,1000)})();
-
-// efek ketik
+// ===== scene spesial saat hitung mundur 00 =====
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let opened=false,pending=today,running=false,fw;
+async function scene(){
+  if(!opened){pending=true;return}
+  if(running)return;running=true;pending=false;
+  B.classList.add('scene');
+  let k=0;
+  $('#s-ttl').innerHTML=C.judul.toUpperCase().split(' ').map(w=>`<b class="w">${[...w].map(c=>`<span style="--i:${k++}">${esc(c)}</span>`).join('')}</b>`).join(' ');
+  $('#s-name').textContent=C.nama;$('#s-age').textContent='yang ke-'+umur+' 🎂';
+  $('.cake').classList.remove('out');$('#blow').style.display='';$('#s-wish').textContent='Pejamkan mata, buat permohonan… 🌠';
+  $('#s-end').classList.remove('on');$('#s-main').classList.remove('on');
+  $('#scene').classList.add('on');
+  const sc=$('#s-count');
+  for(const n of [3,2,1]){sc.textContent=n;sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop');rocket();await sleep(1000)}
+  sc.textContent='';$('#s-main').classList.add('on');burst(200);
+  fw=setInterval(()=>{rocket();Math.random()<.5&&rocket()},800);
+}
+$('#blow').onclick=()=>{
+  $('.cake').classList.add('out');$('#blow').style.display='none';
+  $('#s-wish').textContent='Semoga semua permohonanmu terkabul ✨';
+  $('#s-msg').textContent=C.pesansalam;$('#s-end').classList.add('on');
+  burst(300);for(let i=0;i<8;i++)setTimeout(rocket,i*250);
+};
+$('#s-close').onclick=()=>{clearInterval(fw);$('#scene').classList.remove('on');B.classList.remove('scene');running=false};
+
+// ===== hitung mundur =====
+// Tes scene: buka index.html#tes lalu refresh (hitung mundur jadi 20 detik)
+const tes=location.hash==='#tes',T=tes?new Date(Date.now()+20000):nx;
+let celeb=today&&!tes;
+function showDay(){
+  $('#count').innerHTML='<div class="dayline"><h3 style="font-size:1.6rem">🎂 Hari ini hari spesialmu! 🎂</h3><button id="replay">Putar perayaan 🎉</button></div>';
+  $('#replay').onclick=scene;
+}
+(function tick(){
+  if(celeb){showDay();return}
+  const d=T-Date.now();
+  if(d<=0){celeb=true;showDay();scene();return}
+  const v={d:d/864e5|0,h:d/36e5%24|0,m:d/6e4%60|0,s:d/1e3%60|0};
+  for(const k in v)$('#c-'+k).textContent=String(v[k]).padStart(2,'0');
+  setTimeout(tick,250)})();
+
+// ===== efek ketik =====
 async function type(){const el=$('#typed'),L=C.kalimatKetik;if(!L.length)return;
   for(let i=0;;i=(i+1)%L.length){let t='';
     for(const ch of L[i]){t+=ch;el.firstChild?el.firstChild.nodeValue=t:el.prepend(t);await sleep(55)}
     await sleep(1800);
     while(t.length){t=t.slice(0,-1);el.firstChild&&(el.firstChild.nodeValue=t);await sleep(25)}}}
 
-// musik
+// ===== musik =====
 const bgm=$('#bgm'),mute=$('#mute');
 if(C.musik){bgm.src=C.musik;bgm.addEventListener('loadeddata',()=>mute.style.display='block')}
 mute.onclick=()=>bgm.paused?bgm.play():bgm.pause();
 
-// buka cover
-$('#open').onclick=()=>{$('#cover').classList.add('off');if(C.musik)bgm.play().catch(()=>{});burst();type()};
+// ===== buka cover =====
+$('#open').onclick=()=>{$('#cover').classList.add('off');if(C.musik)bgm.play().catch(()=>{});burst();type();opened=true;if(pending)setTimeout(scene,1500)};
 
-// muncul saat scroll
+// ===== muncul saat scroll, progress, tilt kartu =====
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>$('#pg').style.width=scrollY/Math.max(document.documentElement.scrollHeight-innerHeight,1)*100+'%');
+document.querySelectorAll('.card').forEach(c=>{
+  c.onpointermove=e=>{const b=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*12+'deg');c.style.setProperty('--rx',-((e.clientY-b.top)/b.height-.5)*12+'deg')};
+  c.onpointerleave=()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')}});
+
+// ===== kejutan =====
+$('#surprise').onclick=()=>{$('#smsg').textContent=C.pesanKejutan;burst(260);setTimeout(()=>burst(160),500)};
+</script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buat Orangg Spesial 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Nunito:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#f7ebe6;font:400 1.05rem/1.7 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body.scene{overflow:hidden}
+body:not(.main) main{display:none}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.2}
+button{font:600 1rem Nunito,sans-serif;cursor:pointer;border:0;border-radius:10px;padding:13px 28px;color:#1a0b1e;background:var(--a);transition:transform .15s,filter .15s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+body.scene #fx{z-index:60}
+
+/* layar tunggu / pembuka */
+#wait{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 0,#ffffff10,transparent 65%),var(--bg);display:flex;flex-direction:column;gap:26px;align-items:center;justify-content:center;text-align:center;padding:30px}
+#wait.gone{display:none}
+#pembuka{font:italic 1.4rem Fraunces,Georgia,serif;white-space:pre-line;max-width:520px}
+.count{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.count div{min-width:78px;padding:14px 8px;border:1px solid #ffffff2e;border-radius:10px;background:#ffffff0a}
+.count b{display:block;font:500 2.1rem Fraunces,serif}
+.count small{opacity:.65}
+#petunjuk{font:1.35rem Caveat,cursive;color:var(--b)}
+#mbtn{display:none;background:none;color:inherit;border:1px solid #ffffff45}
+.has-music #wait:not(.ready) #mbtn{display:inline-block}
+#wait.ready .count,#wait.ready #petunjuk{display:none}
+#wait:not(.ready) #go{display:none}
+#mute{position:fixed;right:16px;top:16px;z-index:30;padding:0;width:44px;height:44px;font-size:1.2rem;border-radius:50%;display:none}
+.has-music.main #mute{display:block}
+
+/* halaman utama */
+main{position:relative;z-index:2;max-width:960px;margin:auto;padding:0 20px 80px;animation:fi 1.2s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 0 30px}
+.photo{flex:none;width:min(240px,62vw);aspect-ratio:1;border-radius:50% 50% 50% 8%;padding:6px;background:var(--a);overflow:hidden}
+.photo img,.ph{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:#3a1730}
+.ph{display:grid;place-items:center;text-align:center;padding:14px;font-size:1rem}
+.typed{font:500 1.7rem Caveat,cursive;color:var(--b);min-height:2.4rem;margin:26px 0 8px}
+.typed:after{content:"|";animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+h1{font-size:clamp(2.3rem,8vw,4.6rem)}
+.nm{font-style:italic;font-weight:400;color:var(--a)}
+.age{font:italic 1.3rem Fraunces,serif;margin-top:10px}.age b{font-size:2rem;color:var(--b)}
+.together{margin-top:14px;opacity:.85}.together b{color:var(--b)}
+section{padding:64px 0}
+h2{font-size:clamp(1.7rem,5vw,2.5rem);text-align:center;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{padding:22px;border:1px solid #ffffff1f;border-radius:14px;background:#ffffff08;transition:border-color .2s}
+.card:hover{border-color:var(--a)}
+.card span{font-size:1.7rem}.card h3{margin:6px 0 4px;font-size:1.2rem}.card p{opacity:.8;font-size:.95rem}
+.tl{list-style:none;max-width:620px;margin:auto;padding-left:26px;border-left:2px solid color-mix(in srgb,var(--a) 50%,transparent)}
+.tl li{position:relative;margin-bottom:30px}
+.tl li:before{content:"";position:absolute;left:-34px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 0 4px var(--bg)}
+.tl small{color:var(--b)}.tl h3{font-size:1.3rem}.tl p{opacity:.8}
+.gal{columns:2 230px;gap:22px}
+.gal figure{break-inside:avoid;margin-bottom:22px;padding:10px 10px 0;background:#fffaf4;color:#3b2230;border-radius:4px;box-shadow:0 8px 22px #0006;transform:rotate(var(--r,0deg));transition:transform .3s}
+.gal figure:nth-child(odd){--r:-2deg}.gal figure:nth-child(even){--r:1.8deg}
+.gal figure:hover{transform:rotate(0) scale(1.03)}
+.gal img,.gal .ph{width:100%;height:auto;min-height:190px;border-radius:2px;color:#fff}
+.gal .ph{display:grid}
+figcaption{font:1.3rem Caveat,cursive;text-align:center;padding:8px 4px 12px}figcaption:empty{display:none}
+.paper{max-width:600px;margin:auto;padding:38px 32px;background-color:#fff7ee;background-image:repeating-linear-gradient(#0000 0 calc(1.9em - 1px),#ecc3cf 0 1.9em);color:#3b2230;border-radius:4px;box-shadow:0 10px 30px #0006;transform:rotate(-.8deg);font:italic 1.15rem/1.9 Fraunces,Georgia,serif;white-space:pre-line}
+.sig{margin-top:20px;text-align:right;font:1.7rem Caveat,cursive;color:#c2305f}
+.end{text-align:center}.end button{font-size:1.15rem;padding:16px 36px}
+#smsg{margin:26px auto 0;font:italic 1.7rem Fraunces,serif;color:var(--b);min-height:3rem;max-width:640px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+
+/* scene 3-2-1 */
+#scene{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:#0b050f;transition:opacity 1s}
+#scene.on{display:flex}#scene.fade{opacity:0}
+#s-count{position:absolute;font:600 clamp(8rem,40vw,15rem) Fraunces,serif;color:var(--b)}
+#s-count.pop{animation:pop 1s}
+@keyframes pop{0%{transform:scale(.6);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(1.3);opacity:0}}
+#s-main{opacity:0;visibility:hidden}
+#s-main.on{opacity:1;visibility:visible}
+.ttl{font:600 clamp(1.8rem,7vw,3.6rem) Fraunces,serif;color:var(--b);line-height:1.25}
+.w{display:inline-block;white-space:nowrap}
+.ttl span{display:inline-block;opacity:0;transform:translateY(30px)}
+#s-main.on .ttl span{animation:up .6s calc(var(--i)*.06s) forwards ease-out}
+@keyframes up{to{opacity:1;transform:none}}
+#s-name{margin-top:10px;font:italic 500 clamp(2rem,9vw,3.8rem) Fraunces,serif;color:var(--a);opacity:0}
+#s-age{font:1.5rem Caveat,cursive;opacity:0}
+#s-main.on #s-name{animation:in 1s 1.5s forwards}
+#s-main.on #s-age{animation:in 1s 2.1s forwards}
+@keyframes in{to{opacity:1}}
+#skip{position:absolute;right:16px;bottom:16px;background:none;color:#fff8;padding:6px 10px;font-size:.9rem}
+@media(max-width:520px){.count{gap:8px}.count div{min-width:64px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ttl span,#s-name,#s-age{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<div id="wait">
+  <p id="pembuka"></p>
+  <div class="count" id="count">
+    <div><b id="c-d">00</b><small>hari</small></div><div><b id="c-h">00</b><small>jam</small></div><div><b id="c-m">00</b><small>menit</small></div><div><b id="c-s">00</b><small>detik</small></div>
+  </div>
+  <p id="petunjuk"></p>
+  <button id="mbtn"></button>
+  <button id="go"></button>
+</div>
+
+<div id="scene">
+  <div id="s-count"></div>
+  <div id="s-main"><div class="ttl" id="s-ttl"></div><div id="s-name"></div><div id="s-age"></div></div>
+  <button id="skip"></button>
+</div>
+
+<audio id="bgm" loop></audio><button id="mute" aria-label="Putar/jeda musik">♪</button>
+<main id="app"></main>
+
+<script>
+// ============================================================
+//  EDIT BAGIAN INI SAJA — lalu simpan dan buka index.html
+// ============================================================
+const CONFIG = {
+  nama: "Kenzyy",                    // nama dia
+  pengirim: "Si Unggs",               // namamu (tanda tangan surat)
+  tanggalLahir: "2012-12-05",        // YYYY-MM-DD FIX BUG
+  tanggalJadian: "2025-08-15",       // YYYY-MM-DD
+  judul: "Selamat Ulang Tahun",
+  teksPembuka: `Ehh ada yang ultahh nihh. \n\n kalau gitu aku ada hadiahh nihh buat kamu (VOLUME JANGAN GEDE GEDE!)`,
+  tombolBuka: "Buka Hadiah 💌",
+  kalimatKetik: [
+    "Harii ini pastii harii yang spesiaal buat kamu yaa",
+    "Engga Cuman buat kamuu koo, buat aku jugaa ini harii yang spesiaal!!",
+    "Makasih yaa udah adaa di hidup aku selama ini.",
+    "Makasihh udah memilih aku hehe.",
+    "Semoga kamuu sukaa yaa!!"
+  ],
+  warnaUtama: "#ff4d8d",
+  warnaKedua: "#ffb86b",
+  warnaLatar: "#1a0b1e",
+  fotoUtama: "foto/utama.jpg",       // taruh file di folder foto
+  musik: "musik/musik.mp3",           // taruh file di folder musik (boleh dikosongkan)
+  musiks: "musik/musik2.mp3",
+
+  // judulAlasan: "Alasan aku sayang kamu",
+  // alasan: [                          // [emoji, judul, isi]
+  //   ["📱", "Balas chat", "Gimana kamu selalu berusaha ngebalas chat aku secepat mungkin, atau pas kamu kirim random meme."],
+  //   ["🤗", "Cara kamu peduli", "Gimana Kamu selalu ada, bahkan saat aku lagi engga baik baik aja."],
+  //   ["😂", "Tawamu", "Suara tawamu jadi lagu favoritku."],
+  //   ["🌙", "Kamu apa adanya", "Di dekatmu aku boleh jadi diriku sendiri."]
+  // ],
+
+  judulGiftCard: "Gift Card Dari Unggs",
+  giftcard: "Ulang Tahun kee 14\n\nSELAMAATT ULANGG TAHUNN YAAHHH ZYY!!\n\n Panjangg umurr yaa zyy, sehat selaluu jangan sakit sakitt, semogaa semua yang kamu harapkan bisa terpacaii yaah. \n\n Aku masihh ada pesann lagii nih di bawahh skrol ke bawah yachh, semogaa kamu sukaa yaah. \n\n Maaaf yaa kalau ada salah kata gituu kalau ada salah kata bisaa kali hubungi nomor akuh heheh",
+  
+  judulAlasan: "Hal kecil tentang kamu yang aku suka",
+  alasan: [                          // [emoji, judul, isi]
+    ["📱", "Balas chat", "Gimana kamu selalu berusaha ngebalas chat aku secepat mungkin, atau pas kamu kirim video random ajaa."],
+    ["🤗", "Cara kamu peduli", "Gimana Kamu selalu ada, bahkan saat aku lagi engga baik baik aja."],
+    ["🌙", "Kamu apa adanya", "Di dekat kamu aku ngerasa boleh jadi diriku sendiri, tanpa harus pake topeng wkwkwk."],
+    ["⭐", "Dukunganmu", "Kamu selalu percaya samaa aku , bahkan saat aku ragu sama diri aku sendiri."],
+    ["🗣️", "Nada bicaramu", "Cara suara kamu berubah jadi lebih lembut tiap ngobrol sama aku."],
+    ["💭", "Ingatanmu", "Pas kamu ingat hal sepele yang pernah aku ceritain jauh-jauh hari."],
+    ["📸", "Pap random", "Foto-foto random yang tiba-tiba kamu kirim di tengah hari. (sering sering sih akhm)"],
+    ["🧸", "Rasa aman", "Kalau sama kamu tuh, tempatnya dimana ajaa pasti terasa seperti rumah."]
+  ],
+
+  judulTimeline: "Perjalanan kita",
+  timeline: [                        // [tanggal, judul, isi]
+    ["MPLS 2025/2026", "Awal dari semuanya", "Hari ituu aku belum sama sekalii kenal sama kamu, belum tau kamu siapa, begitupun dengan kamu, tapi ini first time kitaa ketemu di sekolah"],
+    ["23 September 2025", "First Chat Dari Kamu", "Hari pertama kamu chaat akuu di nomor kamu yang lama `haii kaa, aku kenzy save yaa` masi inget engga ? wkwkwkw."],
+    ["Instagram", "First Chat Dari Kamu", "Pertama kali aku chat kamu langsung.. sebenernya berawal dari aku liat chat kamu di tiktok, terus aku engga sengaja liat vt kamu di fyp aku dan saat itu jugaa aku merasa kaya wahh ini nih orangnyaa wkwkwkkw"],
+    ["08 December 2025","Ulang Tahun Pertama Setelah Kita Kenal","Hari itu aku ngucapin kamu selamat ulang tahun, dengan sedikit long text."],
+    ["Gartex","Hari Kita Paduan Suara","waktu itu kita padus bareng lohh di gramed inget engga?"],
+    ["Closingan House","Di Sekolah","hari itu kitaa foto bareng lohh di sekolah, di fotoin sama si ketos ketos itu, ih fotonya engga berkualiatas banget tauu, tapi gapapa wkwkwk"],
+    ["Closingan T.A 2025/2026","??","Hari itu aku kiraa kita bakalan ngobrol sampee malem gitu, ternyataa engga, kita sama samaa sibukk yah waktu itu"],
+    ["Ijazah & SK","Apeenihh","Hari Senin, aku ke sekolah terus kitaa foto berduaa, yang bener bener kitaa yang foto gitu, itu first time kitaa fotbar yang bener wkwkwkw, baguss koo, aku jugaa maish simpen fotonay sampe sekarang"],
+    ["Gartex 2026","Fotbox","Di Hari closingan Gartex kita fotboxx, ituu bener bener day one aku foto box tau maap gaptek yah. gilaa tapi first time fotbox aku sama kamu loh akhm"],
+    ["08 December 2026","Ulang Tahun Kamu","ngga kerasa yaa kita udah lebih dari 1 tahun kenall loh, kenal deket, terus yaa kitaa udah main bareng, marah, sedih, kecewaa kita udah pernah bareng gituu. menurut akuu kamu orangnyaa keren sih, bisa bertahan sejauh ini walau kelakuan aku kadang kadang kaya gitu dehhh" ]
+  ],
+
+  judulGaleri: "Kenangan kita",
+  galeri: [                          // [file foto, keterangan]
+    ["foto/3.jpeg", "Inii siapaa inii"],
+    ["foto/2.jpeg", "Hari yang gabaakal aku lupain"],
+    ["foto/1.jpeg", "First Time Foto Box"],
+    ["foto/4.jpeg", "Foto gaya Pendukung Timnas 😂"],
+    ["foto/5.jpeg", "Pake Dasi lohh yaa wkwkwkkw"],
+    ["foto/6.jpeg", "Ambil Ijasah (katanya)"],
+    ["fotooo", ""]
+  ],
+
+  judulSurat: "Suraatt buaat yang lagii ultahh",
+  surat: "kenzyy,\n\nSelamat ulang tahun yaa. Semoga tahun ini membawa lebih banyak tawa, lebih sedikit lelah, dan semua doa baik kammu dijawab satu per satu.\n\nTerima kasih udah sabar ngadepin aku, udahh mau derngerin aku selama ini, dan udahh jadi rumah buatku.\n\n Semoga kedepannya kita bisa terus berkembang bersama yaa. akuu bakal tetep inget kamu hari ini dan seterusnya.",
+
+  tombolKejutan: "Satu hal lagi… 🎁",
+  pesanKejutan: "Kamuu itu adalah orang spesial tauu, seneng bisaa kenall samaa kamuu zyy, semogaa kita kedepanya bisa jauh lebih baik lagii yaa,               Maatt ulangg taunn zyyy!!"
+};
+// ============================ selesai ============================
+
+// teks tambahan untuk layar tunggu (di luar CONFIG, boleh diedit)
+const TEKS = {
+  petunjuk: "Jangan ditutup dulu yaa, tunggu sampai waktunya ✨",
+  musik: "Nyalakan musik 🎵",
+  musikOn: "Musik menyala 🎵",
+  lewati: "lewati ›"
+};
+
+const C=CONFIG,$=s=>document.querySelector(s),B=document.body;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const r=document.documentElement.style;r.setProperty('--a',C.warnaUtama);r.setProperty('--b',C.warnaKedua);r.setProperty('--bg',C.warnaLatar);
+document.title="Untuk "+C.nama+" 💖";
+
+// ===== tanggal =====
+// Tes scene: buka index.html#tes lalu refresh (hitung mundur jadi 20 detik)
+const tes=location.hash==='#tes';
+const now=new Date(),lh=new Date(C.tanggalLahir+"T00:00:00");
+const bd=new Date(now.getFullYear(),lh.getMonth(),lh.getDate());
+let ready=!tes&&now>=bd&&now-bd<30*864e5;   // sudah waktunya (sampai 30 hari setelah ultah)
+let nx=bd;if(now>=bd&&!ready&&!tes)nx=new Date(now.getFullYear()+1,lh.getMonth(),lh.getDate());
+const umur=nx.getFullYear()-lh.getFullYear();
+const T=tes?new Date(Date.now()+20000):nx;
+const hari=Math.floor((now-new Date(C.tanggalJadian+"T00:00:00"))/864e5);
+
+// ===== layar tunggu =====
+$('#pembuka').textContent=C.teksPembuka;$('#go').textContent=C.tombolBuka;
+$('#petunjuk').textContent=TEKS.petunjuk;$('#mbtn').textContent=TEKS.musik;$('#skip').textContent=TEKS.lewati;
+if(ready)$('#wait').classList.add('ready');
+
+// ===== halaman utama =====
+$('#app').innerHTML=`
+<header class="hero">
+  <div class="photo"><img src="${esc(C.fotoUtama)}" alt=""></div>
+  <p class="typed" id="typed"></p>
+  <h1>${esc(C.judul)},<br><span class="nm">${esc(C.nama)}</span></h1>
+  <p class="age">yang ke-<b>${umur}</b></p>
+  <p class="together">Sudah <b>${hari.toLocaleString('id-ID')}</b> hari kita bersama 💞</p>
+</header>
+<section class="rv"><h2>${esc(C.judulGiftCard)}</h2><div class="paper">${esc(C.giftcard)}<p class="sig">— ${esc(C.pengirim)}</p></div></section>
+<section class="rv"><h2>${esc(C.judulAlasan)}</h2><div class="grid">${C.alasan.map(a=>`<article class="card"><span>${esc(a[0])}</span><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p></article>`).join('')}</div></section>
+<section class="rv"><h2>${esc(C.judulTimeline)}</h2><ol class="tl">${C.timeline.map(t=>`<li><small>${esc(t[0])}</small><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p></li>`).join('')}</ol></section>
+<section class="rv"><h2>${esc(C.judulGaleri)}</h2><div class="gal">${C.galeri.map(g=>`<figure><img loading="lazy" src="${esc(g[0])}" alt="${esc(g[1])}"><figcaption>${esc(g[1])}</figcaption></figure>`).join('')}</div></section>
+<section class="rv"><h2>${esc(C.judulSurat)}</h2><div class="paper">${esc(C.surat)}<p class="sig">— ${esc(C.pengirim)}</p></div></section>
+<section class="rv end"><button id="surprise">${esc(C.tombolKejutan)}</button><p id="smsg"></p></section>`;
+
+// foto gagal -> placeholder
+addEventListener('error',e=>{if(e.target.tagName==='IMG'){const d=document.createElement('div');d.className='ph';d.textContent='Ayo bikin Kenangan lebih banyak lagii heheheh';e.target.replaceWith(d)}},true);
+
+// ===== canvas: hati pelan, confetti, kembang api =====
+const cv=$('#fx'),cx=cv.getContext('2d');let W,H,P=[],N=[];
+const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener('resize',rs);
+const em=['💖','💗','💕','🌸'];
+const heart=()=>P.push({t:'h',x:Math.random()*W,y:H+20,s:12+Math.random()*16,v:.4+Math.random()*.8,d:Math.random()*6,e:em[Math.random()*em.length|0],a:.25+Math.random()*.3});
+const burst=(n=150)=>{for(let i=0;i<n;i++)P.push({t:'c',x:W/2,y:H*.55,vx:(Math.random()-.5)*18,vy:-Math.random()*15-3,r:4+Math.random()*5,c:`hsl(${Math.random()*360},85%,65%)`,l:130+Math.random()*60,o:Math.random()*6})};
+const rocket=()=>P.push({t:'r',x:W*(.12+Math.random()*.76),y:H,ty:H*(.12+Math.random()*.38),vy:-(10+Math.random()*4),h:Math.random()*360});
+const spark=(x,y,h)=>{const n=60;for(let i=0;i<n;i++){const a=Math.PI*2*i/n,s=2+Math.random()*4.5;N.push({t:'s',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:70+Math.random()*30,m:100,h:h+Math.random()*40})}};
+(function loop(){cx.clearRect(0,0,W,H);if(B.classList.contains('main')&&Math.random()<.025)heart();
+P=P.filter(p=>{
+  if(p.t=='h'){p.y-=p.v;p.x+=Math.sin(p.y/40+p.d)*.6;cx.globalAlpha=p.a;cx.font=p.s+'px serif';cx.fillText(p.e,p.x,p.y);return p.y>-30}
+  if(p.t=='r'){p.y+=p.vy;p.vy*=.985;cx.globalAlpha=1;cx.fillStyle='#fff';cx.fillRect(p.x,p.y,3,10);if(p.y<=p.ty){spark(p.x,p.y,p.h);return false}return true}
+  if(p.t=='s'){p.vx*=.98;p.vy=p.vy*.98+.06;p.x+=p.vx;p.y+=p.vy;p.l--;cx.globalCompositeOperation='lighter';cx.globalAlpha=Math.max(p.l/p.m,0);cx.fillStyle=`hsl(${p.h},100%,60%)`;cx.beginPath();cx.arc(p.x,p.y,2.2,0,7);cx.fill();cx.globalCompositeOperation='source-over';return p.l>0}
+  p.x+=p.vx;p.vy+=.28;p.y+=p.vy;p.l--;p.o+=.2;cx.globalAlpha=Math.min(p.l/50,1);cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.o);cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore();return p.l>0
+}).concat(N.splice(0));cx.globalAlpha=1;
+requestAnimationFrame(loop)})();
+
+// ===== musik =====
+const bgm=$('#bgm'),mute=$('#mute'),mbtn=$('#mbtn');
+if(C.musik){bgm.src=C.musik;bgm.addEventListener('loadeddata',()=>B.classList.add('has-music'))}
+mute.onclick=()=>bgm.paused?bgm.play():bgm.pause();
+mbtn.onclick=()=>{if(bgm.paused){bgm.play();mbtn.textContent=TEKS.musikOn}else{bgm.pause();mbtn.textContent=TEKS.musik}};
+
+// ===== intro: 3 2 1 happy birthday -> halaman utama =====
+let started=false,skipped=false,fw;
+async function nap(ms){await sleep(ms);return skipped}
+async function intro(){
+  if(started)return;started=true;
+  if(C.musiks&&bgm.paused)bgm.play().catch(()=>{});
+  B.classList.add('scene');$('#wait').classList.add('gone');
+  let k=0;
+  $('#s-ttl').innerHTML=C.judul.toUpperCase().split(' ').map(w=>`<b class="w">${[...w].map(c=>`<span style="--i:${k++}">${esc(c)}</span>`).join('')}</b>`).join(' ');
+  $('#s-name').textContent=C.nama;$('#s-age').textContent='yang ke-'+umur+' 🎂';
+  $('#scene').classList.add('on');
+  const sc=$('#s-count');
+  for(const n of [7,6,5,4,3,2,1]){sc.textContent=n;sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop');if(await nap(1000))return}
+  sc.textContent='';$('#s-main').classList.add('on');burst(180);
+  fw=setInterval(()=>{rocket();Math.random()<.5&&rocket()},700);
+  if(await nap(8000))return;
+  $('#scene').classList.add('fade');await sleep(1000);finish();
+}
+function finish(){
+  clearInterval(fw);$('#scene').classList.remove('on','fade');
+  B.classList.remove('scene');B.classList.add('main');scrollTo(0,0);
+  burst(120);type();
+}
+$('#skip').onclick=()=>{skipped=true;finish()};
+$('#go').onclick=intro;
+
+// ===== hitung mundur (otomatis mulai intro saat 00) =====
+(function tick(){
+  if(ready||started)return;
+  const d=T-Date.now();
+  if(d<=0){intro();return}
+  const v={d:d/864e5|0,h:d/36e5%24|0,m:d/6e4%60|0,s:d/1e3%60|0};
+  for(const k in v)$('#c-'+k).textContent=String(v[k]).padStart(2,'0');
+  setTimeout(tick,250)})();
+
+// ===== efek ketik =====
+async function type(){const el=$('#typed'),L=C.kalimatKetik;if(!L.length)return;
+  for(let i=0;;i=(i+1)%L.length){let t='';
+    for(const ch of L[i]){t+=ch;el.firstChild?el.firstChild.nodeValue=t:el.prepend(t);await sleep(55)}
+    await sleep(1800);
+    while(t.length){t=t.slice(0,-1);el.firstChild&&(el.firstChild.nodeValue=t);await sleep(25)}}}
+
+// ===== muncul saat scroll =====
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.15});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 
-// kejutan
+// ===== kejutan =====
 $('#surprise').onclick=()=>{$('#smsg').textContent=C.pesanKejutan;burst(260);setTimeout(()=>burst(160),500)};
 </script>
 </body>
