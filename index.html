@@ -463,7 +463,7 @@ figcaption{font:1.3rem Caveat,cursive;text-align:center;padding:8px 4px 12px}fig
 <audio id="bgm" loop></audio><button id="mute" aria-label="Putar/jeda musik">♪</button>
 <main id="app"></main>
 
-<script>
+<script type="module"> // ini di ubah
 // ============================================================
 //  EDIT BAGIAN INI SAJA — lalu simpan dan buka index.html
 // ============================================================
@@ -473,7 +473,7 @@ const CONFIG = {
   tanggalLahir: "2012-12-08",        // YYYY-MM-DD FIX BUG
   tanggalJadian: "2025-08-15",       // YYYY-MM-DD
   judul: "Selamat Ulang Tahun",
-  teksPembuka: `YOWWW TUNGGUIN SAMPEE WAKTUNYAA YAH!\n\n (VOLUME JANGAN GEDE GEDE!)`,
+  teksPembuka: `YOWWW TUNGGUIN SAMPEE WAKTUNYAA YAH!`,
   tombolBuka: "Buka Hadiah 💌",
   kalimatKetik: [
     "Harii ini pastii harii yang spesiaal buat kamu yaa",
@@ -559,16 +559,61 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const r=document.documentElement.style;r.setProperty('--a',C.warnaUtama);r.setProperty('--b',C.warnaKedua);r.setProperty('--bg',C.warnaLatar);
 document.title="Untuk "+C.nama+" 💖";
 
+// // ===== tanggal =====
+// // Tes scene: buka index.html#tes lalu refresh (hitung mundur jadi 20 detik)
+// const tes=location.hash==='#tes';
+// const now=new Date(),lh=new Date(C.tanggalLahir+"T00:00:00");
+// const bd=new Date(now.getFullYear(),lh.getMonth(),lh.getDate());
+// let ready=!tes&&now>=bd&&now-bd<30*864e5;   // sudah waktunya (sampai 30 hari setelah ultah)
+// let nx=bd;if(now>=bd&&!ready&&!tes)nx=new Date(now.getFullYear()+1,lh.getMonth(),lh.getDate());
+// const umur=nx.getFullYear()-lh.getFullYear();
+// const T=tes?new Date(Date.now()+20000):nx;
+// const hari=Math.floor((now-new Date(C.tanggalJadian+"T00:00:00"))/864e5);
+
+// ===== waktu ASLI dari internet (bukan jam HP) =====
+const ZONA="+07:00";   // WIB. WITA = +08:00, WIT = +09:00
+const lim=(p,ms=5000)=>Promise.race([p,new Promise((_,no)=>setTimeout(no,ms))]);
+const api=u=>async()=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j.unixtime)throw 0;return j.unixtime*1000+500};
+const sumber=[
+  // 1) header Date dari hosting sendiri (jalan kalau di-host, misal Netlify; di file lokal otomatis dilewati)
+  async()=>{const r=await fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'});const d=r.headers.get('Date');if(!d)throw 0;return Date.parse(d)+500},
+  // 2) API waktu publik (cadangan, dicoba berurutan)
+  api('https://time.now/developer/api/timezone/Asia/Jakarta'),
+  api('https://timeapi.world/api/timezone/Asia/Jakarta'),
+  api('https://worldtimeapi.org/api/timezone/Asia/Jakarta')
+];
+let baseServer=0,basePerf=0;
+// performance.now() tidak terpengaruh kalau jam HP diganti, jadi waktu tetap benar setelah sinkron
+const sekarang=()=>baseServer+(performance.now()-basePerf);
+async function sync1(){
+  for(const s of sumber){
+    try{const t0=performance.now();const ms=await lim(s());const t1=performance.now();baseServer=ms+(t1-t0)/2;basePerf=t1;return true}catch(e){}
+  }
+  return false;
+}
+$('#pembuka').textContent='Memeriksa waktu…';
+while(!(await sync1())){
+  $('#pembuka').textContent='Belum bisa cek waktu. Pastikan internetnya nyala yaa 🙏';
+  await sleep(3000);
+}
+// sinkron ulang berkala (jaga-jaga HP tidur / tab di background)
+setInterval(()=>{if(!started)sync1()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!started)sync1()});
+
 // ===== tanggal =====
 // Tes scene: buka index.html#tes lalu refresh (hitung mundur jadi 20 detik)
 const tes=location.hash==='#tes';
-const now=new Date(),lh=new Date(C.tanggalLahir+"T00:00:00");
-const bd=new Date(now.getFullYear(),lh.getMonth(),lh.getDate());
-let ready=!tes&&now>=bd&&now-bd<30*864e5;   // sudah waktunya (sampai 30 hari setelah ultah)
-let nx=bd;if(now>=bd&&!ready&&!tes)nx=new Date(now.getFullYear()+1,lh.getMonth(),lh.getDate());
-const umur=nx.getFullYear()-lh.getFullYear();
-const T=tes?new Date(Date.now()+20000):nx;
-const hari=Math.floor((now-new Date(C.tanggalJadian+"T00:00:00"))/864e5);
+const t0w=sekarang();
+const [ly,lm,ld]=C.tanggalLahir.split('-').map(Number);
+const pad=n=>String(n).padStart(2,'0');
+const tahun=new Date(t0w+7*36e5).getUTCFullYear();   // tahun menurut WIB
+const jam=y=>Date.parse(`${y}-${pad(lm)}-${pad(ld)}T00:00:00${ZONA}`);
+const bd=jam(tahun);
+let ready=!tes&&t0w>=bd&&t0w-bd<30*864e5;   // sudah waktunya (sampai 30 hari setelah ultah)
+let nx=bd;if(t0w>=bd&&!ready&&!tes)nx=jam(tahun+1);
+const umur=(nx===bd?tahun:tahun+1)-ly;
+const T=tes?t0w+20000:nx;
+const hari=Math.floor((t0w-Date.parse(C.tanggalJadian+`T00:00:00${ZONA}`))/864e5);
 
 // ===== layar tunggu =====
 $('#pembuka').textContent=C.teksPembuka;$('#go').textContent=C.tombolBuka;
@@ -698,7 +743,7 @@ requestAnimationFrame(loop)})();
   // ===== hitung mundur (sisa 10 detik -> langsung pindah ke hitungan 10..1) =====
   (function tick(){
     if(ready||started)return;
-    const d=T-Date.now();
+    const d=T-sekarang();
     if(d<=10000){intro(Math.max(d,0));return}
     const v={d:d/864e5|0,h:d/36e5%24|0,m:d/6e4%60|0,s:d/1e3%60|0};
     for(const k in v)$('#c-'+k).textContent=String(v[k]).padStart(2,'0');
@@ -719,4 +764,4 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 $('#surprise').onclick=()=>{$('#smsg').textContent=C.pesanKejutan;burst(260);setTimeout(()=>burst(160),500)};
 </script>
 </body>
-</html>
+</html> 
