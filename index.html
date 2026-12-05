@@ -557,7 +557,7 @@ const C=CONFIG,$=s=>document.querySelector(s),B=document.body;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const r=document.documentElement.style;r.setProperty('--a',C.warnaUtama);r.setProperty('--b',C.warnaKedua);r.setProperty('--bg',C.warnaLatar);
-document.title="Web ini di tujukan untuk"+C.nama;
+document.title="Buat "+C.nama;
 
 // // ===== tanggal =====
 // // Tes scene: buka index.html#tes lalu refresh (hitung mundur jadi 20 detik)
